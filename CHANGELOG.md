@@ -4,6 +4,26 @@
 
 > **Upgrading?** Quit your AI clients first so no `powerplatform-mcp-server` process is running, then `npm install -g powerplatform-mcp-server@latest`. Details: [Updating safely](https://github.com/rcb0727/powerplatform-mcp-server/blob/main/INSTALL.md#updating).
 
+## [1.10.12] - 2026-12-02
+
+- **Security: cross-spawn 7.1.2.** The MCP SDK pulled in cross-spawn 7.0.6, which has two critical command injection advisories and a high argument injection advisory (CVE-2026-137197, CVE-2026-137198, CVE-2026-137199). An override now keeps it at 7.1.1 or later (7.1.2 installed). Development tooling also moves to minimatch 11.0.10 and glob 14.0.7 for their own advisories. No tool, input or output changes.
+
+- **Azure CLI tests cover the Windows command wrapper.** Authentication and sign-in fixtures inspect the actual `cmd.exe` invocation on Windows while retaining their tenant, audience, identity and browser broker-setting assertions. Runtime behavior and tool contracts are unchanged.
+
+- **Solution import state changes stay within the package.** Only cloud flows whose workflow IDs appear in the imported package are eligible for the post-import stop check. Other flows in the destination solution are left unchanged. Holding solutions and unreadable workflow metadata cause no flow-state writes.
+
+- **Compose secure-data validation matches the service.** `validate_flow` retains runtime settings and Switch branches, rejects secure outputs on Compose with the action path, and accepts secure inputs. Validated updates catch the same error before writing.
+
+- **Copilot publish errors retain supplied locations.** Diagnostics now include component IDs, topic/action references and expression positions when Microsoft supplies them. Free-form fields remain sanitized and bounded; formula source is not returned and absent locations are not inferred.
+
+- **Reading a SharePoint file no longer shuts the server down.** `get_sharepoint_file_content` closed the connection on every call: Graph answers the content request with a redirect, and dropping that redirect's unread body made undici report an abort that Node raised as an uncaught exception, so the server process exited. Every place that abandons a response body (redirects, error statuses, oversized or late replies: 45 calls across 22 API clients) now goes through one helper that discards it safely, so the same crash cannot follow any other HTTP error. A test now fails if code destroys a response body directly. No tool, input or output changes; the published package changes.
+
+- Development tooling: vitest 5.1.2.
+
+- Update development tooling (eslint 10.16.0, typescript-eslint 8.74.0, Node type definitions) while keeping the runtime dependency versions. MCP tool contracts are unchanged.
+
+- Updated the undici HTTP client to 8.14.0.
+
 ## [1.10.11] - 2026-11-27
 
 - **Desktop flow and work queue lists now say when more rows exist.** `list_desktop_flows`, `get_desktop_flow_runs`, `list_desktop_flow_connections`, `list_machines`, `list_machine_groups`, `list_work_queues` and `list_work_queue_items` used to stop at their `top` limit without saying so, so a full page read like the complete set. Each now asks Dataverse for one extra row and, only when more exist, adds a line that says so and points at a larger `top` or a narrower query. `list_machine_groups` also marks member counts with `+` when more than 250 machines are visible, because those counts cover only the first 250. Safe because every request is the same read with one extra row, the rows returned are unchanged, and a complete page reads exactly as before.
