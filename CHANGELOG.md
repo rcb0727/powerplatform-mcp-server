@@ -4,6 +4,10 @@
 
 > **Upgrading?** Quit your AI clients first so no `powerplatform-mcp-server` process is running, then `npm install -g powerplatform-mcp-server@latest`. Details: [Updating safely](https://github.com/rcb0727/powerplatform-mcp-server/blob/main/INSTALL.md#updating).
 
+## [1.10.13] - 2026-12-05
+
+- **Security: undici 8.14.1.** undici, the HTTP client the server uses for every Power Platform API call, moves from 8.14.0 to 8.14.1, and its floor in `dependencies` rises to `^8.14.1`. This closes three critical advisories (improper certificate validation and origin validation: CVE-2026-139849, CVE-2026-141996, CVE-2026-133890), eight high advisories (uncaught exceptions, unbounded allocation, an infinite loop, data authenticity and private data exposure: CVE-2026-139829, CVE-2026-137980, CVE-2026-137987, CVE-2026-135194, CVE-2026-129981, CVE-2026-138000, CVE-2026-139839) and three medium ones (CVE-2026-132045, CVE-2026-139823, CVE-2026-144348). 8.14.1 has the same Node.js floor and no new dependencies. The full test suite, which drives undici through its mock dispatcher, passes unchanged. No tool, input or output changes.
+
 ## [1.10.12] - 2026-12-02
 
 - **Security: cross-spawn 7.1.2.** The MCP SDK pulled in cross-spawn 7.0.6, which has two critical command injection advisories and a high argument injection advisory (CVE-2026-137197, CVE-2026-137198, CVE-2026-137199). An override now keeps it at 7.1.1 or later (7.1.2 installed). Development tooling also moves to minimatch 11.0.10 and glob 14.0.7 for their own advisories. No tool, input or output changes.
