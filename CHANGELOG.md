@@ -4,6 +4,12 @@
 
 > **Upgrading?** Quit your AI clients first so no `powerplatform-mcp-server` process is running, then `npm install -g powerplatform-mcp-server@latest`. Details: [Updating safely](https://github.com/rcb0727/powerplatform-mcp-server/blob/main/INSTALL.md#updating).
 
+## [1.10.14] - 2026-12-10
+
+- **`update_flow` no longer rewrites actions the update does not touch.** Every update converted each object HTTP `body` holding an expression into a single string expression, across the whole flow, including actions nested in scopes, loops and conditions that the update never changed. The flow still saved, but its definition no longer matched what was there, and a later diff showed edits nobody made. Updates now compare each action's inputs with the saved flow: inputs that are unchanged are sent back exactly as saved, and only new or changed inputs are converted. `preview_update` shows the same result. `create_flow` is unchanged.
+
+- **Development tooling: prettier 3.10.2.** Formatting tool update only. No tool, input or output changes.
+
 ## [1.10.13] - 2026-12-05
 
 - **Security: undici 8.14.1.** undici, the HTTP client the server uses for every Power Platform API call, moves from 8.14.0 to 8.14.1, and its floor in `dependencies` rises to `^8.14.1`. This closes three critical advisories (improper certificate validation and origin validation: CVE-2026-139849, CVE-2026-141996, CVE-2026-133890), eight high advisories (uncaught exceptions, unbounded allocation, an infinite loop, data authenticity and private data exposure: CVE-2026-139829, CVE-2026-137980, CVE-2026-137987, CVE-2026-135194, CVE-2026-129981, CVE-2026-138000, CVE-2026-139839) and three medium ones (CVE-2026-132045, CVE-2026-139823, CVE-2026-144348). 8.14.1 has the same Node.js floor and no new dependencies. The full test suite, which drives undici through its mock dispatcher, passes unchanged. No tool, input or output changes.
