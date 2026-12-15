@@ -319,9 +319,9 @@ grant permissions, change tenant policy, or give the signed-in user a new role.
 
 ## Reducing approval prompts
 
-284 default tools means a lot of permission prompts if you approve each one. The
+286 default tools means a lot of permission prompts if you approve each one. The
 annotations this server ships let you allow the safe ones and keep the gate
-where it matters: **142 tools are read-only, 53 are destructive, 114 are
+where it matters: **118 tools are read-only, 54 are destructive, 114 are
 ordinary writes.**
 
 Allow the reads, keep prompts for everything that changes state:
