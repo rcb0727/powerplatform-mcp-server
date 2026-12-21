@@ -4,6 +4,10 @@
 
 > **Upgrading?** Quit your AI clients first so no `powerplatform-mcp-server` process is running, then `npm install -g powerplatform-mcp-server@latest`. Details: [Updating safely](https://github.com/rcb0727/powerplatform-mcp-server/blob/main/INSTALL.md#updating).
 
+## [1.10.16] - 2026-12-21
+
+- **Development tooling: eslint 10.17.0, typescript-eslint 8.75.0 and @types/node 26.6.12.** Lint and type definition updates only (Dependabot #72). No tool, input or output changes.
+
 ## [1.10.15] - 2026-12-15
 
 - **Security: hono 4.13.27.** The MCP SDK's copy of hono 4.13.18 has three advisories fixed in 4.13.23: CVE-2026-150301 (GHSA-656w-x92q-369m, prototype pollution through the router), CVE-2026-150300 (GHSA-586x-c76g-h528, middleware bypass in `except()`) and CVE-2026-150302 (GHSA-mhwf-w6q6-q58w, path confusion on Bun). The hono override floor moves from 4.13.16 to 4.13.23, and 4.13.27 is installed. No tool, input or output changes.
